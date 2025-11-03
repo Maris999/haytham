@@ -1,7 +1,23 @@
-// ==================== TYPING EFFECT - Infinite Loop ====================
-let typingInterval;
-let deleteInterval;
+// ==================== LOADING SCREEN ====================
+window.addEventListener('load', () => {
+    const loadingScreen = document.querySelector('.loading-screen');
+    const progressFill = document.querySelector('.progress-bar-fill');
+    
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += 5;
+        progressFill.style.width = progress + '%';
+        
+        if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 300);
+        }
+    }, 50);
+});
 
+// ==================== TYPING EFFECT ====================
 function startTypingEffect() {
     const typingText = document.querySelector('.typing-text');
     const text = "welcome to my space on the web";
@@ -67,7 +83,7 @@ function animateCursor() {
 }
 animateCursor();
 
-document.querySelectorAll('a, button, .project-card, .logo-card, .gallery-item').forEach(el => {
+document.querySelectorAll('a, button, .gallery-main-image img').forEach(el => {
     el.addEventListener('mouseenter', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
         cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.3)';
@@ -179,8 +195,6 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('active');
-        } else {
-            entry.target.classList.remove('active');
         }
     });
 }, observerOptions);
@@ -189,15 +203,129 @@ document.querySelectorAll('.scroll-animate').forEach(el => {
     observer.observe(el);
 });
 
-// ==================== INFINITE SLIDER ====================
-const sliderTracks = document.querySelectorAll('.slider-track');
+// ==================== GALLERY FUNCTIONALITY ====================
+class ImageGallery {
+    constructor(galleryName, imageArray) {
+        this.galleryName = galleryName;
+        this.images = imageArray;
+        this.currentIndex = 0;
+        this.imageElement = document.getElementById(`${galleryName}CurrentImage`);
+        this.prevBtn = document.querySelector(`[data-gallery="${galleryName}"].prev-btn`);
+        this.nextBtn = document.querySelector(`[data-gallery="${galleryName}"].next-btn`);
+        
+        this.init();
+    }
+    
+    init() {
+        this.updateImage();
+        this.updateButtons();
+        
+        this.prevBtn.addEventListener('click', () => this.prev());
+        this.nextBtn.addEventListener('click', () => this.next());
+        
+        // Touch support for mobile swipe
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        this.imageElement.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        this.imageElement.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            this.handleSwipe(touchStartX, touchEndX);
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') this.prev();
+            if (e.key === 'ArrowRight') this.next();
+        });
+    }
+    
+    handleSwipe(startX, endX) {
+        const swipeThreshold = 50;
+        const diff = startX - endX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                this.next();
+            } else {
+                this.prev();
+            }
+        }
+    }
+    
+    next() {
+        if (this.currentIndex < this.images.length - 1) {
+            this.currentIndex++;
+            this.updateImage();
+            this.updateButtons();
+        }
+    }
+    
+    prev() {
+        if (this.currentIndex > 0) {
+            this.currentIndex--;
+            this.updateImage();
+            this.updateButtons();
+        }
+    }
+    
+    updateImage() {
+        // Add fade effect
+        this.imageElement.style.opacity = '0';
+        
+        setTimeout(() => {
+            this.imageElement.src = this.images[this.currentIndex];
+            this.imageElement.style.opacity = '1';
+        }, 200);
+    }
+    
+    updateButtons() {
+        this.prevBtn.disabled = this.currentIndex === 0;
+        this.nextBtn.disabled = this.currentIndex === this.images.length - 1;
+    }
+}
 
-sliderTracks.forEach(track => {
-    const cards = Array.from(track.children);
-    cards.forEach(card => {
-        const clone = card.cloneNode(true);
-        track.appendChild(clone);
-    });
+// Initialize all galleries after page load
+window.addEventListener('load', () => {
+    // Music Artwork Images
+    const musicImages = [
+        'img/COVER RAP/1.jpg',
+        'img/COVER RAP/2.jpg',
+        'img/COVER RAP/3INIK1.jpg',
+        'img/COVER RAP/bghaw.jpg',
+        'img/COVER RAP/cover 1.jpg',
+        'img/COVER RAP/DIDI - cover.jpg',
+        'img/COVER RAP/final one.jpg',
+        'img/COVER RAP/la zone 2.jpg',
+        'img/COVER RAP/Rude Boy - cover.png'
+    ];
+    
+    // Logo Design Images
+    const logoImages = [
+        'img/logo/5.png',
+        'img/logo/logo watch 2.jpg',
+        'img/logo/LOGO1.jpg',
+        'img/logo/logooo.jpg'
+    ];
+    
+    // Social Media Design Images
+    const socialImages = [
+        'img/social media/2.jpg',
+        'img/social media/design 1.jpg',
+        'img/social media/membre-de-bureau.jpg',
+        'img/social media/poste bureauuu12.jpg',
+        'img/social media/refeo copy 1.jpg',
+        'img/social media/wtsp ag.jpg',
+        'img/social media/wtsp.jpg'
+    ];
+    
+    // Create gallery instances
+    new ImageGallery('music', musicImages);
+    new ImageGallery('logo', logoImages);
+    new ImageGallery('social', socialImages);
 });
 
 // ==================== CONTACT SECTION ====================
@@ -248,86 +376,3 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
-
-// ==================== PARTICLE BACKGROUND ====================
-const createParticle = () => {
-    const particle = document.createElement('div');
-    const isLightMode = body.classList.contains('light-mode');
-    particle.style.cssText = `
-        position: fixed;
-        width: 3px;
-        height: 3px;
-        background: ${isLightMode ? '#1A374D' : '#76ABAE'};
-        border-radius: 50%;
-        pointer-events: none;
-        opacity: 0.3;
-        z-index: 1;
-    `;
-    
-    const startX = Math.random() * window.innerWidth;
-    const startY = Math.random() * window.innerHeight;
-    particle.style.left = startX + 'px';
-    particle.style.top = startY + 'px';
-    
-    document.body.appendChild(particle);
-    
-    const duration = 3000 + Math.random() * 2000;
-    const endX = startX + (Math.random() - 0.5) * 200;
-    const endY = startY + (Math.random() - 0.5) * 200;
-    
-    particle.animate([
-        { transform: 'translate(0, 0)', opacity: 0.3 },
-        { transform: `translate(${endX - startX}px, ${endY - startY}px)`, opacity: 0 }
-    ], {
-        duration: duration,
-        easing: 'ease-out'
-    }).onfinish = () => particle.remove();
-};
-
-if (window.innerWidth > 880) {
-    setInterval(createParticle, 2000);
-}
-
-// ==================== 3D TILT EFFECT FOR GALLERY ====================
-const galleryItems = document.querySelectorAll('.gallery-item');
-
-galleryItems.forEach(item => {
-    item.addEventListener('mousemove', (e) => {
-        if (window.innerWidth > 880) {
-            const rect = item.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = (y - centerY) / 15;
-            const rotateY = (centerX - x) / 15;
-            
-            item.style.transform = `scale(1.15) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        }
-    });
-    
-    item.addEventListener('mouseleave', () => {
-        item.style.transform = 'scale(1) perspective(1000px) rotateX(0) rotateY(0)';
-    });
-});
-
-// ==================== LOADING ANIMATION ====================
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
-});
-// ==================== LOGO INFINITE SLIDER ====================
-const logoSliderTrack = document.querySelector('.logo-infinite-slider .logo-slider-track');
-
-if (logoSliderTrack) {
-    const logoCards = Array.from(logoSliderTrack.children);
-    logoCards.forEach(card => {
-        const clone = card.cloneNode(true);
-        logoSliderTrack.appendChild(clone);
-    });
-}

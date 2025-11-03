@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abel&family=Aboreto&family=Anton&family=BBH+Sans+Bogle&family=Bungee&family=Cinzel:wght@400..900&family=Eagle+Lake&family=Italianno&family=Kaushan+Script&family=Lexend:wght@100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Nosifer&family=Oswald:wght@200..700&family=Parisienne&family=Playwrite+US+Modern&family=Quintessential&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Signika:wght@300..700&family=Zalando+Sans:ital,wdth,wght@0,125,200..900;1,125,200..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abel&family=Aboreto&family=Anton&family=BBH+Sans+Bogle&family=Bungee&family=Cinzel:wght@400..900&family=Eagle+Lake&family=Italianno&family=Kaushan+Script&family=Lexend:wght@100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Nosifer&family=Oswald:wght@200..700&family=Parisienne&family=Playwrite+US+Modern&family=Quintessential&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Signika:wght@300..700&family=Zalando+Sans:ital,wdth,wght@0,125,200..900;1,125,200..900&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader-container">
+            <div class="loader-logo">welcome</div>
+            <div class="loader-spinner"></div>
+            <div class="loader-text">LOADING</div>
+            <div class="progress-bar">
+                <div class="progress-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="cursor"></div>
     <div class="cursor-follower"></div>
     <div class="dark-mode-overlay">DARK MODE</div>
@@ -170,147 +182,56 @@
                 <p class="section-desc">A showcase of my creative journey and design excellence</p>
             </div>
 
-            <!-- COVER RAP - Infinite Scroll -->
+            <!-- Music Artwork Gallery -->
             <div class="project-category scroll-animate">
                 <h3 class="category-title">Music Artwork</h3>
-                <div class="infinite-slider">
-                    <div class="slider-track">
-                        <div class="project-card">
-                            <img src="img/COVER RAP/1.jpg" alt="Cover 1">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/2.jpg" alt="Cover 2">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/3INIK1.jpg" alt="Cover 3">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/bghaw.jpg" alt="Cover 4">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/cover 1.jpg" alt="Cover 5">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/DIDI - cover.jpg" alt="Cover 6">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/final one.jpg" alt="Cover 7">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/la zone 2.jpg" alt="Cover 8">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
-                        <div class="project-card">
-                            <img src="img/COVER RAP/Rude Boy - cover.png" alt="Cover 9">
-                            <div class="project-overlay">
-                                <h4></h4>
-                            </div>
-                        </div>
+                <div class="gallery-container">
+                    <div class="gallery-main-image">
+                        <img id="musicCurrentImage" src="img/COVER RAP/1.jpg" alt="Music Cover">
+                    </div>
+                    <div class="gallery-controls">
+                        <button class="gallery-btn prev-btn" data-gallery="music">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="gallery-btn next-btn" data-gallery="music">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- LOGO - Infinite Slider -->
-<div class="project-category scroll-animate">
-    <h3 class="category-title">Logo Designs</h3>
-    <div class="logo-infinite-slider">
-        <div class="logo-slider-track">
-            <div class="logo-card">
-                <img src="img/logo/5.png" alt="Logo 1">
-                <div class="logo-info">
-                    <h4></h4>
+            <!-- Logo Designs Gallery -->
+            <div class="project-category scroll-animate">
+                <h3 class="category-title">Logo Designs</h3>
+                <div class="gallery-container">
+                    <div class="gallery-main-image">
+                        <img id="logoCurrentImage" src="img/logo/5.png" alt="Logo Design">
+                    </div>
+                    <div class="gallery-controls">
+                        <button class="gallery-btn prev-btn" data-gallery="logo">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="gallery-btn next-btn" data-gallery="logo">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-            <div class="logo-card">
-                <img src="img/logo/logo watch 2.jpg" alt="Logo 2">
-                <div class="logo-info">
-                    <h4></h4>
-                </div>
-            </div>
-            <div class="logo-card">
-                <img src="img/logo/LOGO1.jpg" alt="Logo 3">
-                <div class="logo-info">
-                    <h4></h4>
-                </div>
-            </div>
-            <div class="logo-card">
-                <img src="img/logo/logooo.jpg" alt="Logo 4">
-                <div class="logo-info">
-                    <h4></h4>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
-            <!-- SOCIAL MEDIA - Hover Gallery -->
+            <!-- Social Media Designs Gallery -->
             <div class="project-category scroll-animate">
                 <h3 class="category-title">Social Media Designs</h3>
-                <div class="hover-gallery">
-                    <div class="gallery-item">
-                        <img src="img/social media/2.jpg" alt="Social 1">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
+                <div class="gallery-container">
+                    <div class="gallery-main-image">
+                        <img id="socialCurrentImage" src="img/social media/2.jpg" alt="Social Media Design">
                     </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/design 1.jpg" alt="Social 2">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/membre-de-bureau.jpg" alt="Social 3">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/poste bureauuu12.jpg" alt="Social 4">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/refeo copy 1.jpg" alt="Social 5">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/wtsp ag.jpg" alt="Social 6">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="img/social media/wtsp.jpg" alt="Social 7">
-                        <div class="gallery-info">
-                            <h4></h4>
-                        </div>
+                    <div class="gallery-controls">
+                        <button class="gallery-btn prev-btn" data-gallery="social">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="gallery-btn next-btn" data-gallery="social">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>
